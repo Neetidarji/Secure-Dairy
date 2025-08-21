@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Decrypt Note</h2>
+  <form method="post">
+    <input type="text" name="note_id" placeholder="Note ID" required><br>
+    <textarea name="ciphertext" placeholder="Paste ciphertext here" required></textarea><br>
+    <button type="submit">Decrypt</button>
+  </form>
+  {% if result %}
+    {% if result.error %}
+      <p class="error">{{ result.error }}</p>
+    {% else %}
+      <h3>Decrypted</h3>
+      <p><strong>Cipher:</strong> {{ result.cipher }}</p>
+      <pre>{{ result.plaintext }}</pre>
+    {% endif %}
+  {% endif %}
+{% endblock %}

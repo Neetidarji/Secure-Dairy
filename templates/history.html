@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>History</h2>
+  {% for e in entries %}
+    <div class="entry">
+      <p><strong>ID:</strong> {{ e.note_id }} | <strong>Cipher:</strong> {{ e.cipher }}</p>
+      <pre>{{ e.ciphertext }}</pre>
+    </div>
+  {% else %}
+    <p>No entries yet.</p>
+  {% endfor %}
+{% endblock %}

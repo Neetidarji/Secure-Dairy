@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Encrypt Note</h2>
+  <form method="post">
+    <textarea name="note" placeholder="Write your note..."></textarea><br>
+    <button type="submit">Encrypt & Save</button>
+  </form>
+  {% if ciphertext %}
+    <h3>Encrypted</h3>
+    <p><strong>ID:</strong> {{ note_id }}</p>
+    <p><strong>Cipher:</strong> {{ cipher }}</p>
+    <pre>{{ ciphertext }}</pre>
+  {% endif %}
+{% endblock %}
